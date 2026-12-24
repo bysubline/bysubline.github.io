@@ -2,7 +2,7 @@
    Works hang left and right by turns, SP metres apart, the first one at -Z1. Behind the last one the light goes out. */
 const Z1=13,SP=10,WX=3.02,WY=2.35,TURN=1.2;
 /* title, line, files in media/ (one 16:9, or two 9:16: left and right) */
-const WORKS=[['282M views in 90 days','Animated series, made end to end.',['p1','i6']],['142M views in 30 days','Concept, scripts and production.',['i7','c2b']],['CHROME KISS','Fully 3D. The final and the working scene.',['rf','rs'],'chrome-kiss'],['Perfume ad','A fairy tale about a scent, made with AI.',['pe']],['Shampoo ad','Fully 3D. The final and the working scene.',['sf','ss']],['Fashion ad','A creative clothing ad, made with AI.',['cl']],['Social media','Vertical videos that hold attention.',['s1','s2']],['Short film','A film scene made with AI.',['cn']],['','',['ya','yb']]],NW=WORKS.length;
+const WORKS=[['282M views in 90 days','Animated series, made end to end.',['p1','i6']],['142M views in 30 days','Concept, scripts and production.',['i7','c2b']],['CHROME KISS','Fully 3D. The final and the working scene.',['rf','rs'],'chrome-kiss'],['Perfume ad','A fairy tale about a scent, made with AI.',['pe']],['Shampoo ad','Unreal Engine scene, final look with AI.',['sf','ss'],'shampoo-ad'],['Fashion ad','A creative clothing ad, made with AI.',['cl']],['Social media','Vertical videos that hold attention.',['s1','s2']],['Short film','A film scene made with AI.',['cn']],['','',['ya','yb']]],NW=WORKS.length;
 /* a work with a page of its own gets a link to it */const MORE=p=>p?`<a class="mr" data-p="${p}" href="/${p}/">About this work</a>`:'';
 /* the last screens carry lettering, one film per language */
 const V=f=>/^y[ab]$/.test(f)?f+(document.documentElement.lang=='ru'?'ru':'en'):f;
