@@ -60,8 +60,10 @@ float D=length(max(e,0.))+min(max(e.x,e.y),0.),px=t*F*2./R.y,sf=max(.0015,px*.75
 if(hitw(E,d,n)<t-.02)discard;t=rig(E,d,t,c);O=vec4(tone((c+dust(E,d,t)+neon(E,d,t))*mix(DK,1.,smoothstep(0.,1.,W)))+${GRAIN},w);}`;
 const zof=k=>-Z1-(k-1)*SP,side=k=>k%2?-1:1;
 /* phones: place() measures the page and keeps equal gaps: header, logo, texts, button on the first screen; counter, screens, plate at the works */
+/* img/hero-m.jpg is 390 wide: width of its logo, height of the logo's middle */
+const HM=[323.7,314.5];
 const MID={cy:.4,k:1,w:[]};
-function short(){return{fw:(innerWidth/st.clientHeight<.5?.92:.83)*MID.k,cy:MID.cy}}
+function short(){return{fw:(innerWidth/(document.querySelector('.dn').offsetTop+88)<.5?.92:.83)*MID.k,cy:MID.cy}}
 function stop(k,m){if(!k)return{c:[0,2.6,0],hw:1.5*AR,hh:1.5,eye:1.6,...HERO(m),...(m?short():st.clientHeight<760?{fw:.6,fh:.4,cy:.47}:{fw:.6})};const s=side(k);return{c:[s*WX,WY,zof(k)],yaw:0,look:s*(m?.8:1),F:m?.8:.5,hw:2.5,hh:1.6,eye:1.65,fw:m?.84:.52,...(MID.w[k]?{fh:MID.w[k][1]}:{}),cx:0,cy:m?.3:.03}}
 /* screens near the camera */
 function rects(y){const o=y<1?[[0,2.6,0,0,1.5*AR,1.5,9,1]]:[];for(let k=Math.max(1,Math.floor(y));k<y+4.6&&k<=NW;k++){const w=WORKS[k-1][2],s=side(k),a=s*TURN,z=zof(k),G=cl((4.6-k+y)*1.5);if(w.length<2)o.push([s*WX,WY,z,a,2.5,1.41,-1-FL.indexOf(w[0]),G]);else for(const j of[0,1]){const d=(j-.5)*2.3;o.push([s*(WX-.08)+d*Math.cos(a),WY,z+d*Math.sin(a),a,1.035,1.84,-1-FL.indexOf(w[j]),G])}}return o}
@@ -69,7 +71,7 @@ function rects(y){const o=y<1?[[0,2.6,0,0,1.5*AR,1.5,9,1]]:[];for(let k=Math.max
    to the stop, not to the work: in flight the screens go past at the side */
 function pose(k,m,as){const c=fit(stop(k,m),as);if(!k)return c;const cy=Math.cos(c[3]),sy=Math.sin(c[3]);let lo=1e9,hi=-1e9,a=1e9,b=-1e9;for(const q of rects(k))if(q[6]<0&&Math.abs(q[2]-zof(k))<3)for(const e of[-1,1]){const X=q[0]+e*q[4]*Math.cos(q[3])-c[0],Z=q[2]+e*q[4]*Math.sin(q[3])-c[2],u=(X*cy+Z*sy)/(X*sy-Z*cy)/c[4];lo=Math.min(lo,u);hi=Math.max(hi,u);const D=(X*sy-Z*cy)*c[4];a=Math.min(a,(q[1]-q[5]-c[1])/D);b=Math.max(b,(q[1]+q[5]-c[1])/D)}c[5]=(lo+hi)/2;if(MID.w[k])c[6]=(a+b)/2-MID.w[k][0];return c}
 /* scroll length of every leg, in screens */
-const LEG=[1.8,...Array(NW-1).fill(1)],AT=k=>LEG.slice(0,k).reduce((a,b)=>a+b,0)*innerHeight,WHERE=s=>{let v=s/innerHeight;for(let i=0;i<LEG.length;i++){if(v<LEG[i])return i+Math.max(0,v)/LEG[i];v-=LEG[i]}return LEG.length};
+const LEG=[1.8,...Array(NW-1).fill(1)],AT=k=>LEG.slice(0,k).reduce((a,b)=>a+b,0)*st.clientHeight,WHERE=s=>{let v=s/st.clientHeight;for(let i=0;i<LEG.length;i++){if(v<LEG[i])return i+Math.max(0,v)/LEG[i];v-=LEG[i]}return LEG.length};
 
 /* figures of the first screen on two slanted tapes that run in opposite directions; each track is two equal halves, so the loop has no seam */
 const TAPE=(()=>{const A=[['700M+','views'],['250K','followers']],t=(c,h,n)=>`<div class="tp ${c}"><div>${('<span>'+h.repeat(n)+'</span>').repeat(2)}</div></div>`;return`<ul class="sro">${A.map(([a,b])=>`<li>${a} <span>${b}</span></li>`).join('')}<li>Statistics for 180 days</li></ul><div class="tps" aria-hidden="true">${t('ta',A.map(([a,b])=>`<b>${a}</b><em>${b}</em><i>/</i>`).join(''),8)}${t('tb','<em>Statistics for 180 days</em><i>/</i>'.repeat(3),5)}</div>`})();
@@ -82,9 +84,10 @@ let born=0;
 /* the dark layer under the texts of the first screen begins at the title */
 function place(){const h=document.querySelector('.h0 h1');const H=st.clientHeight,p=h.nextElementSibling;
   if(innerWidth<821){const bt=document.querySelector('.dn').offsetTop,hd=document.querySelector('.top .bt'),top=hd.offsetTop+hd.offsetHeight,t=h.parentNode.querySelector('.tps'),bh=t.offsetTop+t.offsetHeight-h.offsetTop-h.offsetHeight*.14,L0=innerWidth*short().fw/MID.k/AR,L=Math.min(L0,Math.max(L0*.7,(bt-top-bh-54)/.94)),gap=Math.max(8,(bt-top-L*.94-bh)/3);MID.k=L/L0;MID.cy=1-2*(top+gap+L*.47)/H;
+    /* the still picture under the canvas: its logo lies exactly where the drawn one will */{const z=L*AR/HM[0];st.style.backgroundSize=z*390+'px auto';st.style.backgroundPosition=`50% ${top+gap+L*.47-z*HM[1]}px`}
     }
   /* the works stand in the middle: between the counter and the plate on a phone, between the counter and the button on a computer */
-  {const m=innerWidth<821,bt=document.querySelector('.dn').offsetTop,p=document.querySelector('.pf'),a=p.offsetTop+p.offsetHeight;document.querySelectorAll('.wk').forEach((e,i)=>{const s=m&&e.querySelector('.gs'),b=s?e.offsetTop+s.offsetTop:bt;MID.w[i+1]=[1-(a+b)/H,Math.max(.27,(b-a-20)/((m?1.3:1.36)*H))]})}
+  {const m=innerWidth<821,bt=document.querySelector('.dn').offsetTop,p=document.querySelector('.pf'),a=p.offsetTop+p.offsetHeight;document.querySelectorAll('.wk').forEach((e,i)=>{const s=m&&e.querySelector('.gs'),b=s?e.offsetTop+s.offsetTop:bt;MID.w[i+1]=[1-(a+b)/H,Math.max(.2,(b-a-20)/((m?1.3:1.36)*H))]})}
   /* title, line and tapes stand in the middle between the lower edge of the logo and the button */
   {const c=fit(stop(0,innerWidth<821),innerWidth/H),lo=H*(.5-.5*((2.6-1.5*.93-c[1])/(c[2]*c[4])-c[6])),t=h.parentNode.querySelector('.tps'),bt=document.querySelector('.dn').offsetTop,bh=t.offsetTop+t.offsetHeight-h.offsetTop-h.offsetHeight*.14;st.style.setProperty('--pb',H-(lo+bt+bh)/2+'px');window.GAP=[lo,bt,bh].map(Math.round)}st.style.setProperty('--ht',H-h.offsetTop+'px');st.style.setProperty('--hp',H-p.offsetTop-p.offsetHeight+'px')}
 place();addEventListener('resize',place);document.fonts.ready.then(place);new MutationObserver(place).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
