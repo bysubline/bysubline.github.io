@@ -37,7 +37,7 @@ h1,h2,.d{font-family:var(--h);font-weight:var(--w);font-stretch:var(--s,100%);le
 .tx{padding-bottom:112px}.h0{padding-bottom:112px}.wk{justify-content:flex-end;padding-bottom:26px;width:auto;right:var(--g)}.wk h2{font-size:clamp(32px,2.9vw,46px)}.wk p{margin-top:10px;font-size:18px}.wk .mu{margin-top:6px;color:#c9cccd}.wk .mu span{margin-left:20px}
 /* glass plates */
 .gs{background:linear-gradient(160deg,rgb(255 255 255/.17),rgb(255 255 255/.06) 60%);-webkit-backdrop-filter:blur(22px) saturate(1.5) brightness(.72);backdrop-filter:blur(22px) saturate(1.5) brightness(.72);border-radius:18px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.13),inset 0 1px 0 rgb(255 255 255/.28)}
-.dn{position:absolute;z-index:5;left:50%;bottom:26px;translate:-50% 0;display:flex;align-items:center;gap:18px;white-space:nowrap;padding:8px 8px 8px 24px;font-weight:600;transition:background-color .2s}.dn:hover{background-color:rgb(255 255 255/.14)}.dn i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--lime);color:#0a0a0b}.dn svg{animation:dn 1.8s ease-in-out infinite}@keyframes dn{50%{transform:translateY(4px)}}
+:root{--u:26px}.dn{position:fixed;left:50%;top:calc(100svh - var(--u) - 60px);translate:-50% 0;display:flex;align-items:center;gap:18px;white-space:nowrap;padding:8px 8px 8px 24px;font-weight:600;transition:background-color .2s}.dn:hover{background-color:rgb(255 255 255/.14)}.dn i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--lime);color:#0a0a0b}.dn svg{animation:dn 1.8s ease-in-out infinite}@keyframes dn{50%{transform:translateY(4px)}}
 .pf{position:absolute;z-index:5;top:20px;left:50%;translate:-50% 0;display:flex;align-items:baseline;gap:16px;padding:12px 24px;white-space:nowrap;opacity:0;transition:opacity .3s}.in .pf{opacity:1}.pf b{font-weight:600;font-size:22px;letter-spacing:-.03em}.pf span{color:#d5d8d9;font-variant-numeric:tabular-nums}
 .wk .gs{align-self:flex-start;padding:22px 28px 22px 26px;max-width:min(440px,100%)}
 .bt,.bt.o{clip-path:none;border-radius:14px;padding:17px 26px}.top .bt{padding:13px 20px}
@@ -46,7 +46,7 @@ h1,h2,.d{font-family:var(--h);font-weight:var(--w);font-stretch:var(--s,100%);le
 [tabindex="-1"]:focus{outline:none}
 .nogl #tr{height:auto!important}.nogl #st{position:static;height:auto;overflow:visible;padding:140px 0 40px;background:none}.nogl .tx{position:static;opacity:1!important;visibility:visible!important;transform:none!important;width:auto;padding:30px var(--g)}.nogl .dn{display:none}
 @media(prefers-reduced-motion:reduce){.dn svg{animation:none}}
-@media(max-width:820px){#st{background-image:url(img/hero-m.jpg)}#st::after{background:linear-gradient(0deg,rgb(10 10 11/.96) 0,rgb(10 10 11/.8) 34%,transparent 60%)}#st{--u:calc(4svh + env(safe-area-inset-bottom))}.dn{bottom:var(--u)}.tx,.wk{bottom:0;padding-bottom:calc(var(--u) + 84px)}.wk{padding-bottom:calc(var(--u) + 72px)}.wk .gs{align-self:stretch;max-width:none;padding:18px 20px}.wk h2{font-size:32px}.pf{top:84px;padding:10px 20px}.pf b{font-size:19px}}
+@media(max-width:820px){#st{background-image:url(img/hero-m.jpg)}#st::after{background:linear-gradient(0deg,rgb(10 10 11/.96) 0,rgb(10 10 11/.8) 34%,transparent 60%)}:root{--u:calc(4svh + env(safe-area-inset-bottom))}.tx,.wk{bottom:0;padding-bottom:calc(var(--u) + 84px)}.wk{padding-bottom:calc(var(--u) + 72px)}.wk .gs{align-self:stretch;max-width:none;padding:18px 20px}.wk h2{font-size:32px}.pf{top:84px;padding:10px 20px}.pf b{font-size:19px}}
 
 /* middle: graphite and beige with colour noise. The noise lifts dark and dims light, so the bases are offset: on screen they average #222222 and #D9D2C4 */
 .an{position:absolute}.top.sol{background:rgb(34 34 34/.88);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
@@ -128,7 +128,7 @@ h1,h2,.d{font-family:var(--h);font-weight:var(--w);font-stretch:var(--s,100%);le
 .h0,.big .h0{padding-bottom:104px}.hd{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgb(8 9 9/.93) 0,rgb(8 9 9/.86) calc(var(--ht,50%)*.7),rgb(8 9 9/.66) calc(var(--ht,50%) - 8px),transparent calc(var(--ht,50%) + 54px))}
 .bt.off{opacity:.34;cursor:default;pointer-events:none}
 @media(max-width:820px){.h0,.big .h0{padding-bottom:calc(var(--u) + 70px)}}
-@media(min-width:821px) and (max-height:759px){.big .h0 h1{font-size:36px}.h0 p{margin-top:5px;font-size:15px}.h0,.big .h0{padding-bottom:92px}.dn{bottom:18px}}
+@media(min-width:821px) and (max-height:759px){.big .h0 h1{font-size:36px}.h0 p{margin-top:5px;font-size:15px}.h0,.big .h0{padding-bottom:92px}:root{--u:18px}}
 .nogl .tx.h0{padding-bottom:104px}@media(max-width:820px){.nogl .tx.h0{padding-bottom:calc(var(--u) + 70px)}}
 .sro{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* tapes with figures */
@@ -154,3 +154,13 @@ h1,h2,.d{font-family:var(--h);font-weight:var(--w);font-stretch:var(--s,100%);le
 .wk p{text-wrap:balance}
 /* the end of the tunnel sinks into the black of the cases instead of being cut by an edge */
 .rest::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:30svh;pointer-events:none;background:linear-gradient(0deg,#0a0a0b,rgb(10 10 11/.74) 28%,rgb(10 10 11/.3) 62%,transparent)}.nogl .rest::before{display:none}
+/* computer: as a case comes up its two front screens move apart and the third one steps forward between them. --o: 0 together, 1 apart */
+@media(min-width:821px){.sg{--o:1;--W:min(100vw/1.86,(100svh - 180px)/1.2,760px);height:calc(var(--W)*1.16)}
+.cs:not(.nb) .s0{left:27%;width:46%;transform:translateY(calc(var(--k)*-4%)) scale(calc(.92 + var(--o)*.08))}.s0>canvas,.s0>.ph{filter:brightness(calc(.6 + var(--o)*.4))}
+.cs:not(.nb) .s1,.cs:not(.nb) .s2{top:15%}.cs:not(.nb) .s1{transform:translateX(calc(var(--o)*-61%)) rotateY(calc(13deg + var(--o)*5deg + var(--k)*7deg))}.cs:not(.nb) .s2{transform:translateX(calc(var(--o)*61%)) rotateY(calc(-13deg - var(--o)*5deg - var(--k)*7deg))}
+.hz.nb .sg{height:calc(var(--W)*.86)}.hz.nb .s1,.hz.nb .s2{width:84%;top:calc((1 - var(--o))*var(--W)*.1)}.hz.nb .s1{transform:translateX(calc(var(--o)*-43%)) rotateY(calc(6deg + var(--o)*6deg + var(--k)*6deg))}.hz.nb .s2{top:calc((1 - var(--o))*var(--W)*.3);transform:translateX(calc(var(--o)*43%)) rotateY(calc(-6deg - var(--o)*6deg - var(--k)*6deg))}.hz .s1 .rf{opacity:0}.cs.hz{min-height:min(84svh,860px)}
+.ct{width:min(100%,calc(var(--W)*.8),560px)}}
+/* narrow computer windows: the plate stands above the button, not under it */
+@media(min-width:821px) and (max-width:1180px){.wk{padding-bottom:104px}}
+/* computer: the works stand in the middle, the plate may touch them, so it is darker */
+@media(min-width:821px){.wk .gs{background:linear-gradient(160deg,rgb(38 40 42/.84),rgb(16 17 18/.84))}}
