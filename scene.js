@@ -142,20 +142,28 @@ function f(n){requestAnimationFrame(f);const dt=n-last;last=n;if(dt>6)base=Math.
 window.RDY=()=>on;
 requestAnimationFrame(f)}
 
-/* the light page: the works of the tunnel as an endless carousel at the very bottom. Its pictures and films load only when it comes near */
-if(LITE){const G=document.getElementById('gallery'),/* the first two are cases, already shown above */GW=WORKS.slice(2),n=GW.length,mod=i=>((i%n)+n)%n;
-G.innerHTML=`<div class="gh"><h2>Gallery of works</h2><p class="gc" aria-hidden="true"></p></div><ul class="gt">${GW.map(([a,b,f,p])=>`<li class="gi" data-off><div class="gm ${f.length>1?'two':'one'}"></div><h3>${a||'Your work goes here'}</h3><p>${b}</p>${MORE(p)}</li>`).join('')}</ul><div class="gn"><button type="button" aria-label="Previous work"><svg viewBox="0 0 20 20" width="22" height="22"><path d="M18 10H3M9.500 3.500 3 10l6.500 6.500"/></svg></button><button type="button" aria-label="Next work"><svg viewBox="0 0 20 20" width="22" height="22"><path d="M2 10h15M10.500 3.500 17 10l-6.500 6.500"/></svg></button></div>`;
+/* the light page: three rows of works, each an endless carousel: swipe, mouse or arrows. Pictures and films load only when a row comes near */
+if(LITE){const ROW={},AR0=d=>'<svg viewBox="0 0 20 20" width="22" height="22"><path d="'+d+'"/></svg>',
+work=([a,b,f,p])=>({f,h:`<div class="gm ${f.length>1?'two':/^d[ks]$/.test(f[0])?'duo':'one'}"></div><h3>${a||'Your work goes here'}</h3>${b?`<p>${b}</p>`:''}${MORE(p)}`}),
+kase=([t,n,p,f,r])=>({c:(r=='16:9'?' hz':'')+(f[0]?'':' nb'),f:f.filter(Boolean),h:`<div class="sg"><div class="rw">${f.map((x,j)=>x?`<div class="sc s${j}"></div>`:'').join('')}</div><div class="ct"><h3>${t}</h3><dl>${n.map(([a,b])=>`<div><dd>${a}</dd><dt>${b}</dt></div>`).join('')}</dl><p>${p}</p></div></div>`});
+function row(id,name,S){const G=document.getElementById(id),n=S.length,mod=i=>((i%n)+n)%n;
+G.innerHTML=`<div class="gh"><h2>${name}</h2><p class="gc" aria-hidden="true"></p><div class="gn"><button type="button" aria-label="Previous work">${AR0('M18 10H3M9.500 3.500 3 10l6.500 6.500')}</button><button type="button" aria-label="Next work">${AR0('M2 10h15M10.500 3.500 17 10l-6.500 6.500')}</button></div></div><ul class="gt">${S.map(e=>`<li class="gi${e.c||''}" data-off>${e.h}</li>`).join('')}</ul>`;
 const T=G.querySelector('.gt'),I=[...T.children],C=G.querySelector('.gc');let x=0,to=0,raf=0,W=1,cur=-1,open=0,last=0;
-const fill=i=>{const b=I[i].firstElementChild,l=GW[i][2].map(V);if(b._k==l.join())return;b._k=l.join();b.querySelectorAll('.vd').forEach(e=>{LT.drop(e);LT.io.unobserve(e);LT.all.delete(e);LT.near.delete(e);e.remove()});l.forEach(f=>{const e=LT.make(f);b.append(e);LT.add(e)})};
-const draw=()=>{I.forEach((e,i)=>{let d=mod(i-x);if(d>n/2)d-=n;const a=Math.abs(d);if(a>1.7){if(e._h!==1){e._h=1;e.style.visibility='hidden'}return}if(e._h!==0){e._h=0;e.style.visibility='visible'}e.style.transform=`translate3d(${d*W}px,0,0) scale(${1-Math.min(a,1.5)*.14})`;e.style.opacity=1-Math.min(a,1.5)*.55});const c=mod(Math.round(x));if(c!=cur){cur=c;C.textContent=c+1+' / '+n;I.forEach((e,i)=>{e.toggleAttribute('data-off',i!=c);e.setAttribute('aria-hidden',i!=c)});if(open){for(const k of[-1,0,1])fill(mod(c+k))}LT.tick()}};
+const fill=i=>{const e=I[i],l=S[i].f.map(V);if(e._k==l.join())return;e._k=l.join();e.querySelectorAll('.vd').forEach(v=>{LT.drop(v);LT.io.unobserve(v);LT.all.delete(v);LT.near.delete(v);v.remove()});const sl=e.querySelectorAll('.sc');l.forEach((f,j)=>{const v=LT.make(f);(sl[j]||e.firstElementChild).append(v);LT.pic(v);LT.add(v)})};
+const draw=()=>{I.forEach((e,i)=>{let d=mod(i-x);if(d>n/2)d-=n;const a=Math.abs(d);if(a>1.7){if(e._h!==1){e._h=1;e.style.visibility='hidden'}return}if(e._h!==0){e._h=0;e.style.visibility='visible'}e.style.transform=`translate3d(${d*W}px,0,0) scale(${1-Math.min(a,1.5)*.1})`;e.style.opacity=1-Math.min(a,1.5)*.55});const c=mod(Math.round(x));if(c!=cur){cur=c;C.textContent=c+1+' / '+n;I.forEach((e,i)=>{e.toggleAttribute('data-off',i!=c);e.setAttribute('aria-hidden',i!=c);e.inert=i!=c});if(open){for(const k of[-1,0,1])fill(mod(c+k))}LT.tick()}};
 const run=t=>{const dt=Math.min(40,t-last||16);last=t;x+=(to-x)*(still?1:1-Math.exp(-dt/110));if(Math.abs(to-x)<.0008){x=to;raf=0;LT.tick()}else raf=requestAnimationFrame(run);draw()};
 const go=v=>{to=v;if(!raf){last=performance.now();raf=requestAnimationFrame(run)}};
-const size=()=>{W=I[0].offsetWidth*.95+10;draw()};addEventListener('resize',size);size();
+const size=()=>{W=I[0].offsetWidth*.95+12;draw()};addEventListener('resize',size);size();
 let p=null;T.addEventListener('pointerdown',e=>{if(e.button)return;p={x:e.clientX,s:x,t:e.timeStamp,id:e.pointerId,v:0,lx:e.clientX};cancelAnimationFrame(raf);raf=0;to=x});
 T.addEventListener('pointermove',e=>{if(!p||e.pointerId!=p.id)return;const dx=e.clientX-p.x;if(!p.go){if(Math.abs(dx)<6)return;p.go=1;T.setPointerCapture(p.id)}const q=Math.max(1,e.timeStamp-p.t);p.v=p.v*.6+(e.clientX-p.lx)/q*.4;p.t=e.timeStamp;p.lx=e.clientX;x=to=p.s-dx/W;if(!p.f)p.f=requestAnimationFrame(()=>{if(p)p.f=0;draw()})});
 const up=e=>{if(!p||e.pointerId!=p.id)return;const s=Math.round(p.s),v=e.timeStamp-p.t>90?0:p.v,d=x-p.s,q=p.go;p=null;go(q&&(Math.abs(d)>.18||Math.abs(v)>.25)?s+(Math.abs(v)>.25?-Math.sign(v):Math.sign(d))*Math.max(1,Math.round(Math.abs(d))):Math.round(x))};
 T.addEventListener('pointerup',up);T.addEventListener('pointercancel',up);
-/* services lead to a work: without the tunnel it is opened here */document.querySelectorAll('.bn a[href^="#w"]').forEach(e=>{const k=e.hash.slice(2)-3;e.setAttribute('href','#gallery');e.addEventListener('click',()=>{cancelAnimationFrame(raf);raf=0;x=to=k;draw()})});
 G.querySelectorAll('.gn button').forEach((b,i)=>b.onclick=()=>go(Math.round(to)+(i?1:-1)));
 new IntersectionObserver((l,o)=>{if(l.some(e=>e.isIntersecting)){open=1;o.disconnect();for(const k of[-1,0,1])fill(mod(cur+k))}},{rootMargin:'100% 0px'}).observe(G);
-new MutationObserver(()=>{if(open)I.forEach((e,i)=>{if(e.firstElementChild._k)fill(i)})}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}
+new MutationObserver(()=>{if(open)I.forEach((e,i)=>{if(e._k)fill(i)})}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ROW[id]=k=>{cancelAnimationFrame(raf);raf=0;x=to=k;draw()}}
+row('r-social','Social media',CS.map(kase));
+/* the final and its 3D scene are one film here, so they can never drift apart */const DUO={2:'dk',4:'ds'};row('r-comm','Commercials',[2,4,3,5,8].map(i=>work(DUO[i]?[WORKS[i][0],WORKS[i][1],[DUO[i]],WORKS[i][3]]:WORKS[i])));
+row('r-film','Film and series',[['Virtual production','Shot in a room, finished in any world.',['va','vp']],WORKS[7],['Animated series','One cast, one world, many episodes.',['k1','k2']]].map(work));
+row('r-des','Graphic design',[['Samsung Galaxy A14','Product cards. The phone itself is in 3D.',['d7','d8']],['POCO C75','Smartphone product cards.',['d1','d2']],['realme C55','Smartphone product cards.',['d3','d4']],['JBL LIVE 680NC','Headphone product cards.',['d5','d6']]].map(work));
+/* services lead to a work of their own kind */const TO=[['r-comm',0],['r-social',1],['r-film',2],['r-film',0],['r-des',0],['r-film',1]];document.querySelectorAll('.bn a').forEach((e,i)=>{const[a,k]=TO[i];e.setAttribute('href','#'+a);e.addEventListener('click',()=>ROW[a](k))})}
